@@ -1,0 +1,27 @@
+# Ορισμός του compiler
+NVCC = nvcc
+
+# Προεπιλεγμένο μέγεθος N αν δεν δοθεί από το τερματικό
+N ?= 1024
+
+# Flags μεταγλώττισης
+# Περνάμε την τιμή του N ως macro MATRIX_N στον κώδικα
+NVCC_FLAGS = -O3 -std=c++11 -DMATRIX_N=$(N)
+
+# Flags για τις βιβλιοθήκες
+LD_FLAGS = -lcublas
+
+TARGET = matmul_complex
+SRC = main.cu
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(NVCC) $(NVCC_FLAGS) $(SRC) -o $(TARGET) $(LD_FLAGS)
+
+clean:
+	rm -f $(TARGET)
+
+# Εντολή για εκτέλεση με το επιλεγμένο N
+run: all
+	./$(TARGET)
